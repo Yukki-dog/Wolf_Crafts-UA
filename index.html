@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wolf_Crafts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    /* ====== Reset & base ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    
+    body {
+      font-family:'Patrick Hand',cursive;
+      color:#fff;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      margin:0;
+      background: #d8b6f0; /* базовый сиреневый сверху */
+    }
+
+    /* плавный градиент для каждой секции */
+    #about {
+      background: linear-gradient(to bottom, #d8b6f0 0%, #d8b6f0 100%);
+    }
+
+    #best {
+      background: linear-gradient(to bottom, #d8b6f0 0%, #a3c8f0 100%);
+    }
+
+    #old {
+      background: linear-gradient(to bottom, #a3c8f0 0%, #f0b6d9 100%);
+    }
+
+    #pro {
+      background: linear-gradient(to bottom, #f0b6d9 0%, #d8b6f0 100%);
+    }
+
+    #contacts {
+      background: linear-gradient(to bottom, #d8b6f0 0%, #a3c8f0 100%);
+    }
+
+    /* плавный переход при скролле */
+    .section {
+      transition: background 1.5s ease; /* чуть медленнее для мягкости */
+    }
+
+    /* ====== Layout ====== */
+    header{position:fixed;left:20px;top:20px;z-index:1200;display:flex;gap:10px}
+    .lang-btn{background:#ffebf0;color:#333;border-radius:18px;padding:6px 10px;box-shadow:0 6px 14px #f0c9d4;cursor:pointer;user-select:none;transition:transform .25s ease,box-shadow .25s ease}
+    .lang-btn:hover{transform:scale(1.08);box-shadow:0 10px 22px #cbc9f0}
+
+    .container{width:100%;min-height:100vh;display:flex;flex-direction:column}
+    .section{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:60px 20px}
+    .section-inner{width:100%;max-width:1200px;margin:0 auto}
+
+    /* ====== Title (centerpiece) ====== */
+    .title-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+    #site-title{font-size:clamp(36px,8vw,96px);color:#ffffff;text-shadow:0 8px 28px rgba(203,201,240,.45),0 0 8px rgba(203,201,240,.25);transform-origin:center;animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-0.2deg) scale(1)}50%{transform:translateY(-12px) rotate(0.2deg) scale(1.03)}}
+
+ /* nav buttons in hero */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  background: #f6c8fa;
+  padding: 14px 30px;
+  border-radius: 50px;
+  box-shadow: 0 8px 26px #f0c9d4;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  margin-right: 40px; /* отступ между кнопками */
+}
+
+.nav-pill:last-child {
+  margin-right: 0; /* убираем отступ у последней кнопки */
+}
+
+.nav-pill:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 18px 40px #cbc9f0;
+}
+
+
+    /* floating soft circles */
+    .bubble{position:absolute;border-radius:50%;background:#ffffff;opacity:.12;filter:blur(12px);pointer-events:none}
+
+    /* text blocks (appearance animation) */
+    .text-block{font-size:20px;line-height:1.4;color:#fff;max-width:900px;margin:18px auto;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;text-shadow:0 6px 18px rgba(203,201,240,.25)}
+    .text-block.visible{opacity:1;transform:translateY(0)}
+
+    /* cards & gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
+    .art-card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border-radius:12px;padding:10px;backdrop-filter:blur(6px);position:relative;overflow:visible}
+    .art-thumb{width:100%;height:260px;object-fit:cover;border-radius:10px;display:block;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s}
+    .art-card:hover .art-thumb{transform:scale(1.06);box-shadow:0 18px 40px rgba(203,201,240,.15)}
+    .art-caption{margin-top:10px;font-size:14px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
+    .art-card:hover .art-caption{opacity:1;transform:translateY(0)}
+
+    /* highlighted / pulsing animation for selected art */
+    .highlight{animation:highlightPulse 1.2s ease-in-out infinite}
+    @keyframes highlightPulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);z-index:1400;opacity:0;pointer-events:none;transition:opacity .35s ease}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{background:#fff;border-radius:16px;padding:18px;max-width:92vw;max-height:92vh;overflow:auto;animation:popIn .35s cubic-bezier(.2,.9,.2,1)}
+    @keyframes popIn{from{transform:scale(.85) translateY(12px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+    .modal-card img{max-width:100%;height:auto;border-radius:8px;display:block}
+    .modal-close{position:absolute;top:14px;right:18px;background:#ffebf0;border-radius:8px;padding:6px 10px;cursor:pointer;box-shadow:0 6px 14px #f0c9d4}
+
+    /* small helper styles */
+    h2.section-title{font-size:clamp(22px,4vw,40px);margin-bottom:12px;text-align:center;color:#fff;text-shadow:0 6px 18px rgba(203,201,240,.25)}
+    footer{padding:40px 20px;text-align:center;color:#fff}
+
+    /* responsive tweaks */
+   @media(max-width:720px){.art-thumb{height:180px}}
+
+.pro-gallery {
+  display: flex;
+  gap: 12px; /* расстояние между картинками */
+  margin-top: 30px; /* отступ сверху */
+  margin-bottom: 30px; /* отступ снизу */
+  justify-content: space-between; /* растягиваем до краев */
+}
+
+.pro-gallery img {
+  width: 32%; /* три картинки в ряд */
+  height: auto; /* сохраняем пропорции */
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+  </style>
+</head>
+<body>
+  <!-- floating bubbles -->
+  <div class="bubble" style="width:220px;height:220px;left:5%;top:60%;animation:float1 36s linear infinite"></div>
+  <div class="bubble" style="width:140px;height:140px;left:70%;top:80%;animation:float2 28s linear infinite"></div>
+  <div class="bubble" style="width:100px;height:100px;left:40%;top:85%;animation:float3 44s linear infinite"></div>
+
+  <header>
+    <div class="lang-btn" data-lang="ru" id="btn-ru">RU</div>
+    <div class="lang-btn" data-lang="en" id="btn-en">EN</div>
+  </header>
+
+  <main class="container" id="page">
+
+    <!-- HERO -->
+    <section class="section" id="home">
+      <div class="section-inner title-wrap">
+        <h1 id="site-title">Wolf_Crafts</h1>
+        <div class="hero-actions">
+          <div class="nav-pill" data-target="about">Про мене</div>
+          <div class="nav-pill" data-target="best">Мої найкращі роботи</div>
+          <div class="nav-pill" data-target="old">Мої старі роботи</div>
+          <div class="nav-pill" data-target="pro">Про малюнки</div>
+          <div class="nav-pill" data-target="contacts">Контакти</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (must be EXACT text provided by user) -->
+    <section class="section" id="about">
+      <div class="section-inner">
+        <h2 class="section-title">Wolf_Crafts – обо мне</h2>
+        <div class="text-block" data-exact>
+Привіт! Мій нік у інтернеті - Wolf_Crafts. Я Українка і молода художниця.
+Я малюю з кінця травня 2025 року і з тих пір малюю кожен день. Усе чому хочу навчитися - вчусь сама, тільки по YouTube-туторіалам. Шкіл, вчителів та курсів у мене немає.
+
+Малюю у стилі аніме, в основному людей. Також умію малювати вовків (тільки в профиль),трохи котів та драконів. Починаючи з 27/10 вчусь малювати людей у профиль і... поки що выходить жахливо. Я хотіла би навчитися малювати руки краще, можливо робити очі більш деталізованими та   н а р е ш т і зрозуміти як "працює" перспектива, зрозуміти її.
+        </div>
+        <div class="text-block" data-exact>
+~~~ Техніка та інструменти:
+
+Раніше арти робила на комп'ютері у програмі Krita з планшетом для малювання. 
+З вересня 2025 мені більше подобається "традіційне" малювання, тобто на папері.
+        </div>
+        <div class="text-block" data-exact>
+~~~ Процес і натхнення:
+
+Я завжди усі свої арти робила з уяви, дивитися на референси не люблю, тимпаче змальовувати з них. Якщо я усе ж їх використовувала, то я підписую автора десь на своїй картині, а якщо не підписала (наприклад, забула) то пишу про це деінде, коли виставляю свою роботу онлайн. 
+Надихаюсь стилем інших художників, наприклад 
+<a href="https://www.youtube.com/@hanacue" target="_blank" class="yt-link">Hanacue</a>.
+</div>
+
+       <div class="text-block" data-exact>
+~~~~ На моєму компютері є мільйони таймплайсів та у сім разів більше скетчів. На ютубі є відео-туторіал "як намалювати анатомію тіла" від мене:
+<a href="https://www.youtube.com/watch?v=obsGiHWsB_8" target="_blank" class="yt-link">
+  https://www.youtube.com/watch?v=obsGiHWsB_8
+</a> :)
+</div>
+
+        <div class="text-block" data-exact>
+          
+~~~~ Улюблені речі: малювати фан-арти своїх та чужих персонажів; грати в Brawl Stars (Тому я часто малюю персонажів з цього всесвіту); вмикати музику, коли малюю; солодке і фрукти; собаки. Якщо я і дивлюсь фільми, то подобаються комедії; Обожнюю їжу із макдональдса, особливо - їх мілкшейк (мммм...). Також, мені складніше всього малювати руки та ліве око, особливо коли правий виходить ідеально, тож, так би мовити, "улюблена річ" це малювати персонажам зачіску яка налазить на одне око. 
+            </div>
+        <div class="text-block" data-exact>
+~~~~ НЕ улюблені речі: комахи, чай... Є і інші речі, але мені трохи лінь їх писати))
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST WORKS -->
+    <section class="section" id="best">
+      <div class="section-inner">
+        <h2 class="section-title">Мої найкращі роботи</h2>
+        <div class="gallery" id="best-gallery">
+          <!-- exact list from user -->
+          <div class="art-card" data-file="1.png" data-title="Обожнюю цю роботу, одна із улюблених">
+            <img class="art-thumb" src="1.png" alt="Обожнюю цю роботу, одна із улюблених">
+            <div class="art-caption">Обожнюю цю роботу, одна із улюблених </div>
+          </div>
+          <div class="art-card" data-file="2.png" data-title="Перша сторінка скетчбука... Не скажу що краща робота, але одна із найновіших і тих, якими я пишаюсь ;)">
+            <img class="art-thumb" src="2.png" alt="Перша сторінка скетчбука... Не скажу що краща робота, але одна із найновіших і тих, якими я пишаюсь ;)">
+            <div class="art-caption">Перша сторінка скетчбука... Не скажу що краща робота, але одна із найновіших і тих, якими я пишаюсь ;)</div>
+          </div>
+          <div class="art-card" data-file="3.png" data-title="Мелоді з гри Бравл Старс, малюнок ще не зовсім дороблений (дивилась тільки на 3D модель, позу не змальовувала)">
+            <img class="art-thumb" src="3.png" alt="Мелоді з гри Бравл Старс, малюнок ще не зовсім дороблений (дивилась тільки на 3D модель, позу не змальовувала)">
+            <div class="art-caption">Мелоді з гри Бравл Старс, малюнок ще не зовсім дороблений (дивилась тільки на 3D модель, позу не змальовувала)</div>
+          </div>
+          <div class="art-card" data-file="4.png" data-title="Емз із Бравл Старс робить селфі (дивилась тільки на 3D модель, позу не змальовувала)">
+            <img class="art-thumb" src="4.png" alt="Емз із Бравл Старс робить селфі (дивилась тільки на 3D модель, позу не змальовувала)">
+            <div class="art-caption">Емз із Бравл Старс робить селфі (дивилась тільки на 3D модель, позу не змальовувала)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OLD WORKS -->
+    <section class="section" id="old">
+      <div class="section-inner">
+        <h2 class="section-title">Старі роботи</h2>
+        <div class="gallery" id="old-gallery">
+          <div class="art-card" data-file="5.png" data-title="Намальовано без референсів! 01.06.2025">
+            <img class="art-thumb" src="5.png" alt="Намальовано без референсів! 01.06.2025">
+            <div class="art-caption"> Намальовано без референсів! 01.06.2025</div>
+          </div>
+          <div class="art-card" data-file="6.png" data-title="персонаж із Roblox моєї однокласниці, її нік diorka. 21.07.2025">
+            <img class="art-thumb" src="6.png" alt="персонаж із Roblox моєї однокласниці, її нік diorka 21.07.2025">
+            <div class="art-caption">персонаж із Roblox моєї однокласниці, її нік diorka 21.07.2025</div>
+          </div>
+          <div class="art-card" data-file="7.png" data-title="12.05.2025">
+            <img class="art-thumb" src="7.png" alt=" 12.05.2025">
+            <div class="art-caption"> 12.05.2025</div>
+          </div>
+          <div class="art-card" data-file="8.png" data-title="Принцесса Піч із Mario, 23.07.2025">
+            <img class="art-thumb" src="8.png" alt=" Принцесса Піч із Mario, 23.07.2025">
+            <div class="art-caption"> Принцесса Піч із Mario, 23.07.2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO RYSUNKY -->
+    <section class="section" id="pro">
+      <div class="section-inner">
+        <h2 class="section-title">Про арти</h2>
+        <div class="text-block" data-exact>
+Коли малюю на комп'ютері, то використовую програму Krita. Моя улюблений пензлик там - це найзвичайнісінький, стандартний пензлик (хоча дивно, там такий великий вибір...)
+Коли малюю на папері, то використовую свій скетчбук (який я, до речі, купила в Аврорі) та олівці Faber-Castell. 
+        </div>
+       <div class="pro-gallery">
+  <img src="a.png" alt="a.png">
+  <img src="b.png" alt="b.png">
+  <img src="c.png" alt="c.png">
+</div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+  <section class="section" id="contacts">
+    <div class="section-inner">
+      <h2 class="section-title">Контакти</h2>
+      <div class="text-block" data-exact>
+        Мій ютуб канал: 
+        <a href="https://www.youtube.com/@Wolf_Crafts" target="_blank" class="yt-link">
+          https://www.youtube.com/@Wolf_Crafts
+        </a>
+      </div>
+    </div>
+  </section>
+    <footer>
+      © Wolf_Crafts — Усі права на арти належать автору ;)
+    </footer>
+  </main>
+
+  <!-- MODAL (single) -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-close" id="modal-close">✕</div>
+      <img src="" id="modal-img" alt="">
+      <p id="modal-desc" style="margin-top:12px;color:#333;text-align:left"></p>
+    </div>
+  </div>
+
+  <script>
+    /* ====== Helpers ====== */
+    function el(q, ctx=document){return ctx.querySelector(q)}
+    function els(q, ctx=document){return Array.from(ctx.querySelectorAll(q))}
+
+    /* ====== Smooth section scrolling ====== */
+    els('.nav-pill').forEach(btn=>btn.addEventListener('click',e=>{
+      const id = btn.dataset.target;
+      const section = document.getElementById(id);
+      if(section) section.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+
+    /* ====== Floating bubble keyframes variations ====== */
+    const styleSheet = document.createElement('style');
+    styleSheet.innerHTML = `@keyframes float1{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-200px) translateX(60px)}100%{transform:translateY(0) translateX(0)}}
+    @keyframes float2{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-300px) translateX(-100px)}100%{transform:translateY(0) translateX(0)}}
+    @keyframes float3{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-250px) translateX(120px)}100%{transform:translateY(0) translateX(0)}}`;
+    document.head.appendChild(styleSheet);
+
+    /* ====== Gallery interactions: hover caption + click modal ====== */
+    const modal = el('#modal');
+    const modalImg = el('#modal-img');
+    const modalDesc = el('#modal-desc');
+    const modalClose = el('#modal-close');
+
+    function openModal(card){
+      const img = card.querySelector('.art-thumb');
+      const title = card.dataset.title || img.alt || '';
+      modalImg.src = img.src;
+      modalImg.alt = img.alt || '';
+      modalDesc.textContent = title;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      // disable scroll behind modal
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      // smooth close animation -> small timeout to allow opacity transition
+      setTimeout(()=>{ modalImg.src = ''; modalDesc.textContent = '' },350);
+    }
+
+    els('.art-card').forEach(card=>{
+      card.addEventListener('click',e=>{
+        openModal(card);
+      });
+    });
+    modalClose.addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+
+   /* ====== Fade-in text only when scrolling. hide only when block leaves BOTTOM ====== */
+const blocks = els('.text-block');
+
+function checkVisibleOnScroll(){
+  blocks.forEach(b=>{
+    const rect = b.getBoundingClientRect();
+    // показываем, если блок хотя бы наполовину виден сверху
+    if(rect.top < window.innerHeight && rect.bottom > 0){
+      b.classList.add('visible');
+    } else if(rect.top > window.innerHeight){ 
+      // скрываем только если блок ушёл за нижнюю границу
+      b.classList.remove('visible');
+    }
+  });
+}
+
+// запуск проверки при скролле
+window.addEventListener('scroll', checkVisibleOnScroll);
+// и при загрузке страницы
+setTimeout(checkVisibleOnScroll, 200);
+
+
+    /* ====== Click-to-highlight specific art when clicking interactive word (example: "лучшие работы") ====== */
+    // make the hero "Мои лучшие работы" pill also highlight the first art when clicked briefly
+    const bestGallery = el('#best-gallery');
+    els('[data-target="best"]').forEach(btn=>btn.addEventListener('click',()=>{
+      // small pulse on the first artwork after scroll
+      setTimeout(()=>{
+        const first = bestGallery && bestGallery.querySelector('.art-card');
+        if(first){ first.classList.add('highlight'); setTimeout(()=>first.classList.remove('highlight'),1800); }
+      },700);
+    }));
+
+    /* ====== tiny UX: keyboard escape to close modal ====== */
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+    /* ====== make sure images are accessible and captions appear on hover, also show small info under thumb on hover (already via .art-caption) ====== */
+    // ensure every art-card has proper caption from data-title
+    els('.art-card').forEach(card=>{
+      const caption = card.dataset.title || '';
+      const capEl = card.querySelector('.art-caption');
+      if(capEl && caption) capEl.textContent = caption;
+    });
+
+    /* ====== ensure exact "Обо мне" blocks are not modified programmatically ====== */
+    // they have attribute data-exact; do not touch them in translations
+    // nothing further needed – we preserve content as-is
+// музыка
+const ruBtn = document.getElementById('btn-ru');
+if (ruBtn) ruBtn.remove();
+
+const enBtn = document.getElementById('btn-en');
+if (enBtn) {
+  enBtn.textContent = '🔈'; // изначально звук выключен
+  enBtn.id = 'sound-btn';
+}
+
+const audio = new Audio('Music.m4a');
+audio.loop = true;
+audio.volume = 0; // начинаем с нуля
+let playing = false;
+
+const soundBtn = document.getElementById('sound-btn');
+
+function fadeAudio(targetVolume, duration = 500) {
+  const step = (targetVolume - audio.volume) / (duration / 50);
+  const fadeInterval = setInterval(() => {
+    audio.volume = Math.min(Math.max(audio.volume + step, 0), 1);
+    if ((step > 0 && audio.volume >= targetVolume) || (step < 0 && audio.volume <= targetVolume)) {
+      audio.volume = targetVolume;
+      clearInterval(fadeInterval);
+      if (targetVolume === 0) audio.pause();
+    }
+  }, 50);
+}
+
+soundBtn.addEventListener('click', () => {
+  if (!playing) {
+    audio.play();
+    fadeAudio(1, 500); // плавно включаем
+    soundBtn.textContent = '🔊'; 
+    playing = true;
+  } else {
+    fadeAudio(0, 500); // плавно выключаем
+    soundBtn.textContent = '🔈'; 
+    playing = false;
+  }
+});
+
+  </script>
+</body>
+</html>
+</body>
+</html>
